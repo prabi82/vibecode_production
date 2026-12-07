@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.5.1 — 2026-12-07
+
+- **F-04** tightened: server-side quantity bounds (integer ≥ 1, max cap), atomic coupon/promo validation and redemption, paid/fulfilled status only via verified webhook (**F-02**) or server payment lookup — not client `/paid` routes
+- **D-05** tightened: OTP, magic-link, and email/SMS verification codes short-lived, single-use, attempt-limited, and rate-limited per account/IP
+- Phase 3 severity rubric updated; `findings.json` `schemaVersion` → 2.5.1 (still **78** checklist items)
+
 ## 2.5.0 — 2026-11-09
 
 - **F-04** strengthened: checkout uses server-side price lookup (plan/Price ID + quantity); ignore client `amount`/`discount`; verify paid amount on webhooks — default **Critical** for client-controlled price
