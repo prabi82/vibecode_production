@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.5.2 — 2026-12-14
+
+- **K-05** new: Vite/Webpack/Next dev servers must not bind to the WAN on reachable hosts (CISA KEV CVE-2026-140097 / Vite GHSA-p4f5-76q4-ffq7); production must serve builds only
+- **E-05** tightened: secrets scan must cover **full git history**; rotate at provider after exposure; private repo does not revoke keys
+- **J-01** tightened: cloud LLM/API keys need application restrictions and budget/quota alerts; cross-ref history rotation
+- **G-01** expanded: prioritize CISA KEV items; Laravel 12.76.0+/13.46.0+, Filament forms 3.3.62+, patched Node LTS runtime when self-hosted
+- Phase 0 Vite signal row; Phase 2 repo probes use history-aware gitleaks/trufflehog (removed `--no-git`-only scan); Phase 3 severity rubric updated; `findings.json` `schemaVersion` → 2.5.2; checklist item count **79**
+
 ## 2.5.1 — 2026-12-07
 
 - **F-04** tightened: server-side quantity bounds (integer ≥ 1, max cap), atomic coupon/promo validation and redemption, paid/fulfilled status only via verified webhook (**F-02**) or server payment lookup — not client `/paid` routes
