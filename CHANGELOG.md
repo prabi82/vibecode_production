@@ -1,5 +1,19 @@
 # Changelog
 
+## 2.5.3 — 2026-12-15
+
+- **A-01** extended: Supabase/PostgREST **views** (`security_invoker`) and **`SECURITY DEFINER`** functions (`search_path`, caller checks, grant review)—not only table RLS
+- **A-04** / **C-02**: prototype-pollution keys on JSON merge; ReDoS-safe validation (length before regex, no user-built regex)
+- **B-05** extended: WebSocket `Origin` allowlist and authenticated upgrade
+- **C-05** / **D-15**: GraphQL alias and batch caps (cross-ref)
+- **D-05** / **F-01** / **F-02**: trusted-proxy client IP for limits; constant-time secret/code/webhook compare
+- **D-06** tightened: JWT verify uses pinned algorithm allowlist
+- **D-11** generalized: any OAuth/OIDC provider; link accounts by provider + immutable subject (`sub`, or Entra `oid` + `tid`); verified email only
+- **D-14** new: CSPRNG for security tokens and unguessable IDs (≥128-bit long-lived)
+- **D-15** new: single-use TOTP/backup codes (RFC 6238 §5.2); GraphQL alias/batch limits for rate-limit accounting
+- **F-01** expanded: rate-limit keys must not trust spoofable `X-Forwarded-For`; prefer per-user keys
+- Phase 3 severity rubric updated; `findings.json` `schemaVersion` → 2.5.3 (**81** checklist items)
+
 ## 2.5.2 — 2026-12-14
 
 - **K-05** new: Vite/Webpack/Next dev servers must not bind to the WAN on reachable hosts (CISA KEV CVE-2026-140097 / Vite GHSA-p4f5-76q4-ffq7); production must serve builds only
