@@ -1,5 +1,14 @@
 # Changelog
 
+## 2.5.4 — 2026-12-16
+
+- **G-01** expanded: **Next.js** Dec 2026 security floor (`next` ≥15.5.31 / ≥16.5.2); unsupported **14.x** must major-upgrade; self-hosted `distDir` must not overlap publicly served static directories ([December 2026 Security Release](https://nextjs.org/blog/december-2026-security-release))
+- **G-01** / **G-03**: **WordPress** plugin floors when present — Gravity Forms ≥3.2.3 (CVE-2026-121566); Popup Maker Core ≥1.25.0 + post–supply-chain compromise hygiene (remote admin-notice feed, Dec 2026)
+- **A-05**: Server Action redirect chains must not bounce through app routes to external origins (GHSA-4f2j-f7g9-g3gf)
+- **D-12** tightened: Next.js Proxy/middleware is not an auth boundary; duplicate query parameters vs middleware matchers (GHSA-v3w4-h9c5-whmh)
+- **F-01**: streaming Route Handler `HEAD` abuse controls (GHSA-88fg-wmqf-r2vf); patch via G-01
+- `findings.json` `schemaVersion` → 2.5.4 (**81** checklist items)
+
 ## 2.5.3 — 2026-12-15
 
 - **A-01** extended: Supabase/PostgREST **views** (`security_invoker`) and **`SECURITY DEFINER`** functions (`search_path`, caller checks, grant review)—not only table RLS
