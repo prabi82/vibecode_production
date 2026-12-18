@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.5.5 — 2026-12-18
+
+- **G-01** Node runtime: **26.x ≥ 26.15.1** ([CVE-2026-143945](https://www.cve.org/CVERecord?id=CVE-2026-143945), [Node.js advisory](https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability)); 22.x/24.x unchanged
+- **G-01** PHP runtime (Laravel/WordPress/`composer.json`): **17 Dec 2026** floors 8.2.37+ / 8.3.38+ / 8.4.29+ / 8.5.14+ / 8.6.1+; 8.1 EOL; prefer PHP-FPM over mod_php ([AWS bulletin](https://aws.amazon.com/security/security-bulletins/2026-232-aws/), [PHP supported versions](https://www.php.net/supported-versions.php))
+- **G-01** / **D-12**: **CVE-2025-29927** (Next.js middleware bypass) on [CISA KEV 16 Dec 2026](https://www.cisa.gov/news-events/alerts/2026/12/16/cisa-adds-22-known-exploited-vulnerabilities-catalog); reinforces 15.5.31+/16.5.2+ and handler-side auth
+- `findings.json` `schemaVersion` → 2.5.5 (**81** checklist items)
+
 ## 2.5.4 — 2026-12-16
 
 - **G-01** expanded: **Next.js** Dec 2026 security floor (`next` ≥15.5.31 / ≥16.5.2); unsupported **14.x** must major-upgrade; self-hosted `distDir` must not overlap publicly served static directories ([December 2026 Security Release](https://nextjs.org/blog/december-2026-security-release))
