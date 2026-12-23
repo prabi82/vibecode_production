@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.5.6 — 2026-12-23
+
+- **G-01** PHP **17 Dec 2026**: add [CVE-2026-151070](https://www.cve.org/CVERecord?id=CVE-2026-151070) / [GHSA-2pc2-jj6q-5rph](https://github.com/advisories/GHSA-2pc2-jj6q-5rph) (`mysqlnd` `gb18030`)
+- **G-01** `phpseclib/phpseclib` floors 1.0.33+ / 2.0.58+ / 3.0.60+ / 4.0.5+ ([GHSA-h5jj-mmf9-4f37](https://github.com/phpseclib/phpseclib/security/advisories/GHSA-h5jj-mmf9-4f37), [GHSA-r4vx-8c4x-f5m8](https://github.com/phpseclib/phpseclib/security/advisories/GHSA-r4vx-8c4x-f5m8))
+- **G-01** WordPress: Bricksforge ≥4.1.1 ([CVE-2026-147724](https://www.cve.org/CVERecord?id=CVE-2026-147724)), WooCommerce Multiple Email Recipients ≥1.3.0 ([CVE-2026-144413](https://www.cve.org/CVERecord?id=CVE-2026-144413)), GiveWP ≥4.21.1.1 ([CVE-2026-147763](https://www.cve.org/CVERecord?id=CVE-2026-147763)); commercial plugin inventory note
+- **D-05**: password-reset email only to verified stored address; no real reset tokens from preview/test endpoints for arbitrary users
+- `findings.json` `schemaVersion` → 2.5.6 (**81** checklist items)
+
 ## 2.5.5 — 2026-12-18
 
 - **G-01** Node runtime: **26.x ≥ 26.15.1** ([CVE-2026-143945](https://www.cve.org/CVERecord?id=CVE-2026-143945), [Node.js advisory](https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability)); 22.x/24.x unchanged
