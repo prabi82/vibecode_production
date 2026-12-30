@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.5.7 — 2026-12-30
+
+- **G-01** PHP 8.2 security support ends **31 Dec 2026**; from **1 Jan 2027** treat 8.2 as EOL — plan **8.3+** on current patch floors ([PHP supported versions](https://www.php.net/supported-versions.php))
+- **G-01** **Livewire** `livewire/livewire` ≥ **4.4.14** when on 4.3.2–4.4.13 ([GHSA-cj62-77f8-5j8p](https://github.com/livewire/livewire/security/advisories/GHSA-cj62-77f8-5j8p)); rotate `APP_KEY` and stored credentials if exposure suspected
+- `findings.json` `schemaVersion` → 2.5.7 (**81** checklist items)
+
 ## 2.5.6 — 2026-12-23
 
 - **G-01** PHP **17 Dec 2026**: add [CVE-2026-151070](https://www.cve.org/CVERecord?id=CVE-2026-151070) / [GHSA-2pc2-jj6q-5rph](https://github.com/advisories/GHSA-2pc2-jj6q-5rph) (`mysqlnd` `gb18030`)
