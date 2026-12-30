@@ -2,10 +2,10 @@
 
 ## 2.6.0 — 2026-12-30
 
-- **F-05** extended: per-user/tenant **cache isolation**, invalidation on access revoke, `Cache-Control`/`Vary` for authenticated responses — cross-refs entitlements and CDN edge caches
-- **F-07** new: **bot protection** (server-verified Turnstile/hCaptcha, honeypot, or edge bot management) on abuse-prone public forms **in addition to** **F-01** rate limits; aligned with **B-06** sensitive routes
-- **H-05** extended: **Redis, Valkey, Memcached** (and managed cache endpoints) must use auth, avoid public WAN, TLS when remote; note when H is N/A on serverless but cache endpoints still apply
-- **Section N — Performance and resilience:** eight checks (**N-01**–**N-08**) for read caching/TTL, DB efficiency (N+1, pagination, indexes), client request debouncing, images and LCP, static compression/caching, Core Web Vitals/CLS ([web.dev thresholds](https://web.dev/articles/vitals)), outbound timeouts/retries/circuit breakers, proportionate scaling readiness — builds on **M-04** without duplicating it
+- **F-05** extended: per-user/tenant **cache isolation**; **`Cache-Control: private, no-store`** on authenticated responses; **prompt purge or auth re-check** on access revoke (not TTL-only); idempotency keys retained in Pass criteria
+- **F-07** new: **risk-based** server-verified bot protection on abuse-prone forms **in addition to** **F-01** / **D-05**; default **Medium** when limits/lockout are solid, **High** for scriptable high-cost flows; aligned with **B-06**
+- **H-05** extended: **cache store** auth + TLS for self-managed and **managed** (Upstash-style HTTPS/`rediss://` with token is Pass); unified N/A when no cache; config/IaC evidence over port scans
+- **Section N — Performance and resilience:** eight checks (**N-01**–**N-08**); justified read caching only; text-asset compression; managed CDN counts with evidence; **INP** requires field/RUM (not lab Lighthouse); tighter N/A rules; proportionate **N-08**
 - Phase 3 verdict: ordinary **N** misses do not outweigh security **NO-GO**; updated severity rubric; frontmatter and `findings.json` `schemaVersion` → 2.6.0 (**90** checklist items, sections A–N)
 
 ## 2.5.3 — 2026-12-15
