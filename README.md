@@ -2,9 +2,9 @@
 
 A Cursor / Claude skill that audits a vibe-coded or AI-generated app before (or after) production deploy.
 
-The original 19-item checklist (RLS, CORS, SQLi, email verify, tokens, `.env`, validation, admin routes, debug, secrets, review pass, rate limits, uploads, logs, password hashing, webhooks, permissions, XSS, dependencies) is preserved and expanded to a stack-aware production-readiness pass: transport headers, CSRF, sessions, JWT/OAuth, SSRF, supply-chain slopsquatting, LLM keys, host exposure, backups, legal/compliance hygiene (privacy, trials, cancel flows, AI chat safety), leftover `TODO: add auth` / mock auth, and **section M** — CI/CD release gates, unit/integration tests, repeatable e2e, and performance budgets.
+The original 19-item checklist (RLS, CORS, SQLi, email verify, tokens, `.env`, validation, admin routes, debug, secrets, review pass, rate limits, uploads, logs, password hashing, webhooks, permissions, XSS, dependencies) is preserved and expanded to a stack-aware production-readiness pass: transport headers, CSRF, sessions, JWT/OAuth, SSRF, supply-chain slopsquatting, LLM keys, host exposure, backups, legal/compliance hygiene (privacy, trials, cancel flows, AI chat safety), leftover `TODO: add auth` / mock auth, **section M** — CI/CD release gates, unit/integration tests, repeatable e2e, and performance budgets — plus **section N** (caching, DB efficiency, assets, Core Web Vitals, outbound resilience, scaling), bot protection on abuse-prone forms (**F-07**), and cache exposure/isolation (**H-05**, **F-05**).
 
-**Skill version:** 2.5.7 — see [`CHANGELOG.md`](CHANGELOG.md) for sections L (Legal), M (Testing), and the full history (**81** checklist items, sections A–M).
+**Skill version:** 2.6.0 — see [`CHANGELOG.md`](CHANGELOG.md) for sections L (Legal), M (Testing), N (Performance), and the full history (**90** checklist items, sections A–N).
 
 ## Install
 

@@ -1,5 +1,14 @@
 # Changelog
 
+## 2.6.0 — 2026-12-31
+
+- **F-01** cross-ref **F-07** on abuse-prone forms (retains 2.5.4 streaming Route Handler `HEAD` guidance)
+- **F-05** extended: per-user/tenant **cache isolation**; **`Cache-Control: private, no-store`** on authenticated responses; **prompt purge or auth re-check** on access revoke (not TTL-only); idempotency keys retained in Pass criteria
+- **F-07** new: server-verified bot control **in addition to** **F-01** / **D-05** on signup/reset/OTP/contact/waitlist/mail routes; post-failure challenge on login; default **Medium** when limits are solid, **High** only without limits **and** without bot control; aligned with **B-06**
+- **H-05** extended: **cache store** auth + TLS for self-managed and **managed** (Upstash-style HTTPS/`rediss://` with token is Pass); unified N/A when no cache; config/IaC evidence over port scans
+- **Section N — Performance and resilience:** eight checks (**N-01**–**N-08**); justified read caching only; text-asset compression; managed CDN counts with evidence; **INP** requires field/RUM (not lab Lighthouse); tighter N/A rules; proportionate **N-08**
+- Phase 3 verdict: ordinary **N** misses do not outweigh security **NO-GO**; updated severity rubric; frontmatter and `findings.json` `schemaVersion` → 2.6.0 (**90** checklist items, sections A–N)
+
 ## 2.5.7 — 2026-12-30
 
 - **G-01** PHP 8.2 security support ends **31 Dec 2026**; from **1 Jan 2027** treat 8.2 as EOL — plan **8.3+** on current patch floors ([PHP supported versions](https://www.php.net/supported-versions.php))
