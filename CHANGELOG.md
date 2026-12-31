@@ -1,12 +1,43 @@
 # Changelog
 
-## 2.6.0 — 2026-12-30
+## 2.6.0 — 2026-12-31
 
+- **F-01** cross-ref **F-07** on abuse-prone forms (retains 2.5.4 streaming Route Handler `HEAD` guidance)
 - **F-05** extended: per-user/tenant **cache isolation**; **`Cache-Control: private, no-store`** on authenticated responses; **prompt purge or auth re-check** on access revoke (not TTL-only); idempotency keys retained in Pass criteria
 - **F-07** new: server-verified bot control **in addition to** **F-01** / **D-05** on signup/reset/OTP/contact/waitlist/mail routes; post-failure challenge on login; default **Medium** when limits are solid, **High** only without limits **and** without bot control; aligned with **B-06**
 - **H-05** extended: **cache store** auth + TLS for self-managed and **managed** (Upstash-style HTTPS/`rediss://` with token is Pass); unified N/A when no cache; config/IaC evidence over port scans
 - **Section N — Performance and resilience:** eight checks (**N-01**–**N-08**); justified read caching only; text-asset compression; managed CDN counts with evidence; **INP** requires field/RUM (not lab Lighthouse); tighter N/A rules; proportionate **N-08**
 - Phase 3 verdict: ordinary **N** misses do not outweigh security **NO-GO**; updated severity rubric; frontmatter and `findings.json` `schemaVersion` → 2.6.0 (**90** checklist items, sections A–N)
+
+## 2.5.7 — 2026-12-30
+
+- **G-01** PHP 8.2 security support ends **31 Dec 2026**; from **1 Jan 2027** treat 8.2 as EOL — plan **8.3+** on current patch floors ([PHP supported versions](https://www.php.net/supported-versions.php))
+- **G-01** **Livewire** `livewire/livewire` ≥ **4.4.14** when on 4.3.2–4.4.13 ([GHSA-cj62-77f8-5j8p](https://github.com/livewire/livewire/security/advisories/GHSA-cj62-77f8-5j8p)); rotate `APP_KEY` and stored credentials if exposure suspected
+- `findings.json` `schemaVersion` → 2.5.7 (**81** checklist items)
+
+## 2.5.6 — 2026-12-23
+
+- **G-01** PHP **17 Dec 2026**: add [CVE-2026-151070](https://www.cve.org/CVERecord?id=CVE-2026-151070) / [GHSA-2pc2-jj6q-5rph](https://github.com/advisories/GHSA-2pc2-jj6q-5rph) (`mysqlnd` `gb18030`)
+- **G-01** `phpseclib/phpseclib` floors 1.0.33+ / 2.0.58+ / 3.0.60+ / 4.0.5+ ([GHSA-h5jj-mmf9-4f37](https://github.com/phpseclib/phpseclib/security/advisories/GHSA-h5jj-mmf9-4f37), [GHSA-r4vx-8c4x-f5m8](https://github.com/phpseclib/phpseclib/security/advisories/GHSA-r4vx-8c4x-f5m8))
+- **G-01** WordPress: Bricksforge ≥4.1.1 ([CVE-2026-147724](https://www.cve.org/CVERecord?id=CVE-2026-147724)), WooCommerce Multiple Email Recipients ≥1.3.0 ([CVE-2026-144413](https://www.cve.org/CVERecord?id=CVE-2026-144413)), GiveWP ≥4.21.1.1 ([CVE-2026-147763](https://www.cve.org/CVERecord?id=CVE-2026-147763)); commercial plugin inventory note
+- **D-05**: password-reset email only to verified stored address; no real reset tokens from preview/test endpoints for arbitrary users
+- `findings.json` `schemaVersion` → 2.5.6 (**81** checklist items)
+
+## 2.5.5 — 2026-12-18
+
+- **G-01** Node runtime: **26.x ≥ 26.15.1** ([CVE-2026-143945](https://www.cve.org/CVERecord?id=CVE-2026-143945), [Node.js advisory](https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability)); 22.x/24.x unchanged
+- **G-01** PHP runtime (Laravel/WordPress/`composer.json`): **17 Dec 2026** floors 8.2.37+ / 8.3.38+ / 8.4.29+ / 8.5.14+ / 8.6.1+; 8.1 EOL; prefer PHP-FPM over mod_php ([AWS bulletin](https://aws.amazon.com/security/security-bulletins/2026-232-aws/), [PHP supported versions](https://www.php.net/supported-versions.php))
+- **G-01** / **D-12**: **CVE-2025-29927** (Next.js middleware bypass) on [CISA KEV 16 Dec 2026](https://www.cisa.gov/news-events/alerts/2026/12/16/cisa-adds-22-known-exploited-vulnerabilities-catalog); reinforces 15.5.31+/16.5.2+ and handler-side auth
+- `findings.json` `schemaVersion` → 2.5.5 (**81** checklist items)
+
+## 2.5.4 — 2026-12-16
+
+- **G-01** expanded: **Next.js** Dec 2026 security floor (`next` ≥15.5.31 / ≥16.5.2); unsupported **14.x** must major-upgrade; self-hosted `distDir` must not overlap publicly served static directories ([December 2026 Security Release](https://nextjs.org/blog/december-2026-security-release))
+- **G-01** / **G-03**: **WordPress** plugin floors when present — Gravity Forms ≥3.2.3 (CVE-2026-121566); Popup Maker Core ≥1.25.0 + post–supply-chain compromise hygiene (remote admin-notice feed, Dec 2026)
+- **A-05**: Server Action redirect chains must not bounce through app routes to external origins (GHSA-4f2j-f7g9-g3gf)
+- **D-12** tightened: Next.js Proxy/middleware is not an auth boundary; duplicate query parameters vs middleware matchers (GHSA-v3w4-h9c5-whmh)
+- **F-01**: streaming Route Handler `HEAD` abuse controls (GHSA-88fg-wmqf-r2vf); patch via G-01
+- `findings.json` `schemaVersion` → 2.5.4 (**81** checklist items)
 
 ## 2.5.3 — 2026-12-15
 
