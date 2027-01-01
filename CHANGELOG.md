@@ -1,5 +1,14 @@
 # Changelog
 
+## 2.5.8 — 2027-01-01
+
+- **G-01** npm **`ws`** (lockfile direct or indirect): floors **8.23.4** / **7.5.16** / **6.2.9** / **5.2.10**; 2.x–4.x must upgrade — [CVE-2026-162250](https://www.cve.org/CVERecord?id=CVE-2026-162250) / [GHSA-8862-65x6-997w](https://github.com/websockets/ws/security/advisories/GHSA-8862-65x6-997w), [CVE-2026-162251](https://www.cve.org/CVERecord?id=CVE-2026-162251) / [GHSA-25qv-j4h4-x525](https://github.com/websockets/ws/security/advisories/GHSA-25qv-j4h4-x525)
+- **B-05**: WebSocket row cross-refs **G-01** `ws` patching
+- **G-01** `phpoffice/phpspreadsheet` ≥3.10.10 / ≥5.12.0 — [CVE-2026-162562](https://nvd.nist.gov/vuln/detail/CVE-2026-162562)
+- **G-01** WordPress Elementor ≥4.4.5 — [CVE-2026-109880](https://nvd.nist.gov/vuln/detail/CVE-2026-109880), [CVE-2026-162850](https://nvd.nist.gov/vuln/detail/CVE-2026-162850)
+- **G-01** PHP **8.2** wording: now stated as EOL (support ended 31 Dec 2026)
+- `findings.json` `schemaVersion` → 2.5.8 (**81** checklist items)
+
 ## 2.5.7 — 2026-12-30
 
 - **G-01** PHP 8.2 security support ends **31 Dec 2026**; from **1 Jan 2027** treat 8.2 as EOL — plan **8.3+** on current patch floors ([PHP supported versions](https://www.php.net/supported-versions.php))
